@@ -1,0 +1,189 @@
+# Cursor Rules
+
+## Instructions
+
+- Record fixes for mistakes or corrections to avoid repetition in the `Lessons` section.
+- Organize thoughts and plan steps before starting a task in the `Scratchpad` section.
+- Clear old tasks if necessary.
+- Use todo markers for progress tracking:
+  - `[X]` Completed tasks
+  - `[ ]` Pending tasks
+- Update Scratchpad after completing subtasks.
+- Reflect and plan after milestones for better task management.
+- Always refer to Scratchpad before planning the next step.
+
+## Lessons
+
+1. Use `npx shadcn@latest add [component]` instead of `npx shadcn-ui@latest add [component]` when installing Shadcn UI components.
+2. In Next.js 14+, page props params must be typed as a Promise. Example:
+   ```typescript
+   type tParams = Promise<{ id: string }>
+   interface PageProps {
+     params: tParams
+   }
+   ```
+   Then await the params in the component:
+   ```typescript
+   export default async function Page(props: PageProps) {
+     const { id } = await props.params
+   }
+   ```
+3. Use `const session = await auth()` instead of `const session = await getServerSession(authOptions)` for Next.js authentication. The new `auth()` function is the recommended way to get the session in Next.js Auth v5.
+4. When importing `useRouter` from 'next/navigation', the component must be marked as a client component using the `'use client'` directive at the top of the file, as this hook only works on the client side.
+
+## Scratchpad
+
+### 1. Foundation and Architecture [ ]
+
+- [x] Initialize Next.js 15 project with TypeScript
+- [x] Set up project structure and folders
+- [x] Configure ESLint and Prettier
+- [x] Install and configure dependencies:
+  - Shadcn UI components
+  - Lucide icons
+  - Zod for validation
+  - Zustand for state management
+  - Recharts for analytics
+  - Resend for emails
+  - Uploadthing for file uploads
+  - Prisma ORM
+  - PostgreSQL database
+  - NextAuth.js beta for authentication
+  - Stripe for payments
+- [ ] Finalize app architecture for B2C storefront + admin dashboard
+- [ ] Define route groups:
+  - `(store)` public ecommerce
+  - `(auth)` signin/signup/verify/reset
+  - `(admin)` admin dashboard and management
+  - `api` route handlers for webhooks/integrations
+- [ ] Configure Shadcn base, Lucide icon strategy, and shared design tokens
+- [ ] Set up env validation using Zod for all required keys
+
+### 2. Data Layer and Prisma [ ]
+
+- [ ] Configure PostgreSQL + Prisma migrations + seed workflow
+- [ ] Implement core schema:
+  - User, Account, Session, VerificationToken (next-auth@beta)
+  - Address, Product, ProductImage, Category, Brand, Inventory
+  - Cart, CartItem, Wishlist
+  - Order, OrderItem, Payment, Shipment
+  - Review, Coupon, Banner, Notification
+- [ ] Add enums for roles, order/payment/shipping statuses
+- [ ] Add indexes and constraints for performance and data integrity
+- [ ] Add audit-friendly fields (`createdAt`, `updatedAt`, `deletedAt` where needed)
+
+### 3. Authentication and Authorization [ ]
+
+- [ ] Configure next-auth@beta (Prisma adapter + JWT/session strategy)
+- [ ] Implement credential auth with hashed passwords
+- [ ] Add OAuth providers (Google/GitHub) as optional
+- [ ] Implement role-based access control:
+  - customer
+  - admin
+  - super-admin
+- [ ] Protect admin routes and sensitive APIs with server-side guards
+- [ ] Build account flows:
+  - email verification
+  - forgot/reset password
+  - session/device sign-out
+
+### 4. Storefront Core (Amazon-like UX) [ ]
+
+- [ ] Build home page:
+  - hero banners
+  - deal sections
+  - category rails
+  - recommended products
+- [ ] Build catalog and search:
+  - faceted filters
+  - sort/pagination
+  - price range
+  - rating filters
+- [ ] Product details page:
+  - gallery zoom
+  - variant selection
+  - stock and delivery estimate
+  - related products
+- [ ] Cart and wishlist with Zustand (optimistic UX + persistence)
+- [ ] Checkout flow:
+  - addresses and shipping method
+  - coupon application
+  - order summary
+
+### 5. Payments, Orders, and Emails [ ]
+
+- [ ] Integrate Stripe checkout/payment intents
+- [ ] Add webhook handling for payment success/failure/refunds
+- [ ] Create robust order placement pipeline (idempotent)
+- [ ] Build order tracking for customers
+- [ ] Configure Resend transactional emails:
+  - welcome email
+  - order confirmation/invoice
+  - shipment updates
+  - password reset
+
+### 6. Media and Uploadthing [ ]
+
+- [ ] Configure Uploadthing with auth + file restrictions
+- [ ] Add product image upload for admin (single + gallery)
+- [ ] Add image cleanup strategy on delete/replace
+- [ ] Optimize media rendering with Next image and responsive sizes
+
+### 7. Admin Dashboard and Management [ ]
+
+- [ ] Build admin layout with protected sidebar navigation
+- [ ] Dashboard analytics (Recharts):
+  - revenue trends
+  - orders over time
+  - top products/categories
+  - customer growth
+- [ ] Product management:
+  - CRUD
+  - category/brand mapping
+  - inventory and low-stock alerts
+- [ ] Order management:
+  - status updates
+  - fulfillment workflow
+  - refund processing
+- [ ] Customer management:
+  - searchable list
+  - order history access
+  - role/status controls
+- [ ] Marketing/admin tools:
+  - banners
+  - coupons
+  - featured products
+
+### 8. Validation, State, and Error Handling [ ]
+
+- [ ] Use Zod schemas across forms, server actions, and route handlers
+- [ ] Implement reusable form error mapping and toast patterns
+- [ ] Normalize API response envelopes and error codes
+- [ ] Add centralized logging for critical flows (auth, checkout, webhooks)
+
+### 9. Performance, Security, and SEO [ ]
+
+- [ ] Optimize caching/revalidation strategy for catalog/product pages
+- [ ] Add rate limiting for auth, cart, checkout, and webhook endpoints
+- [ ] Harden security:
+  - CSRF/session protections
+  - input sanitization
+  - secure headers
+- [ ] Add SEO essentials:
+  - metadata
+  - Open Graph
+  - structured data (Product/Offer/Breadcrumb)
+- [ ] Add sitemap, robots, and canonical strategy
+
+### 10. Testing, Release, and Ops [ ]
+
+- [ ] Unit tests for business logic and validators
+- [ ] Integration tests for auth, cart, checkout, and admin APIs
+- [ ] E2E tests for purchase and admin management paths
+- [ ] Create staging + production env checklist
+- [ ] Add CI pipeline:
+  - typecheck
+  - lint
+  - test
+  - build
+- [ ] Add observability + alerting and backup/restore runbook
